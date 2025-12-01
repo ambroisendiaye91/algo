@@ -1,0 +1,79 @@
+ALGORITHME AnalysePhrase
+    // 1. Déclarations
+    Variables
+        LONGUEUR : Entier
+        NB_MOTS : Entier
+        NB_VOYELLES : Entier
+        CARACTERE : Caractère
+        DEBUT_PHRASE : Booléen
+
+    // 2. Initialisations
+    DEBUT
+        LONGUEUR ← 0
+        NB_MOTS ← 0
+        NB_VOYELLES ← 0
+        DEBUT_PHRASE ← VRAI
+
+        // 3. Traitement
+        write("Veuillez entrer une phrase se terminant par un point :")
+
+        // Boucle de lecture caractère par caractère
+        REPEAT
+            read(CARACTERE) // Lecture d'un seul caractère
+
+            // Mise à jour de la longueur totale
+            LONGUEUR ← LONGUEUR + 1
+
+            // VÉRIFICATION DES VOYELLES
+            IF  CARACTERE EST DANS ('a', 'e', 'i', 'o', 'u', 'y', 'A', 'E', 'I', 'O', 'U', 'Y') THEN
+                NB_VOYELLES ← NB_VOYELLES + 1
+            END IF 
+
+            // VÉRIFICATION DES MOTS
+            // On compte un mot s'il est suivi par un espace OU si c'est le début de la phrase
+            IF DEBUT_PHRASE EST VRAI THEN
+                // Le premier mot est toujours le premier mot tant que le premier caractère n'est pas un espace
+                IF CARACTERE N'EST PAS ÉGAL À ' ' THEN
+                    NB_MOTS ← 1 // On initialise le compteur de mots à 1
+                    DEBUT_PHRASE ← FAUX // Le début de la phrase a été traité
+                END IF
+            ELSE IF CARACTERE EST ÉGAL À ' ' THEN
+                // Si le caractère actuel est un espace et que le prochain n'est pas un point ou un autre espace,
+                // dans un algorithme qui lit un seul caractère à la fois et sans "peek", 
+                // la meilleure approche est de compter le mot au prochain caractère qui n'est PAS un espace.
+
+                // Cependant, puisque les instructions ASSUMENT un seul espace entre mots, on peut simplifier :
+                // On compte un mot dès qu'on sort d'un espace.
+                
+                // Pour cet exercice simple (un seul espace entre mots), 
+                // on va compter un mot dès qu'on rencontre un caractère *après* un espace 
+                // ou dès le début. La façon la plus simple est de compter le mot *après* l'espace.
+                
+                // Ici, une approche plus robuste est de ne compter le mot qu'en rencontrant le point.
+                // OU, de compter le mot *après* un espace. Pour respecter les contraintes :
+
+                // Nous allons modifier la logique pour être plus simple : on compte un mot pour CHAQUE espace.
+                // Cela fonctionne car : Nombre de mots = Nombre d'espaces + 1 (si la phrase est valide).
+                
+                // On NE PEUT PAS utiliser la logique "Nombre d'espaces + 1" car le point final n'est pas un espace.
+
+                // REFAISONS la logique des mots : on compte le mot s'il est suivi d'un espace OU s'il est suivi du point.
+                
+                // Logique Simplifiée (fonctionne si on assume que la phrase commence par un mot) :
+                IF CARACTERE EST ÉGAL À ' ' THEN
+                    NB_MOTS ← NB_MOTS + 1
+                END IF
+            FIN SI
+        
+        UNTIL CARACTERE N'EST PAS ÉGAL À '.' // La boucle se termine lorsque le point est atteint
+
+        // 4. Ajustement final et Affichage
+        // La boucle s'arrête au point, donc le dernier mot n'est pas suivi d'un espace.
+        // On doit ajouter +1 pour le dernier mot (celui qui est juste avant le point).
+        NB_MOTS ← NB_MOTS + 1
+
+        Écrire("--- RÉSULTATS ---")
+        Écrire("Longueur de la phrase (caractères, incluant le point) : ", LONGUEUR)
+        Écrire("Nombre de mots dans la phrase : ", NB_MOTS)
+        Écrire("Nombre de voyelles dans la phrase : ", NB_VOYELLES)
+    FIN    
